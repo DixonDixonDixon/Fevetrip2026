@@ -336,6 +336,20 @@ h1,h2 {
   padding: .8rem 0;
 }
 
+.chapter-video {
+  grid-column: 1/-1;
+}
+
+.chapter-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 3px;
+}
+
 .chapter .map-frame {
   background: transparent;
   border: 0;
