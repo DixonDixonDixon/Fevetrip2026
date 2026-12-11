@@ -1,4 +1,4 @@
-const menu = document.querySelector('details');
+const menu = document.querySelector('.chapter-menu');
 menu.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
   menu.open = false;
   const section = document.getElementById(link.hash.slice(1));
