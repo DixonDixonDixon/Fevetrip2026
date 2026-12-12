@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="39" viewBox="0 0 64 39">
+<path d="M15 15 L23 23" stroke="white" stroke-width="7" stroke-linecap="round"/>
+<path d="M15 15 L23 23" stroke="#16231c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="10" cy="10" r="9" fill="white" stroke="#16231c" stroke-width="1.7"/>
+<path d="M6 10h8 M10 6v8" stroke="#16231c" stroke-width="2" stroke-linecap="round"/>
+<rect x="16" y="17" width="47" height="21" rx="8" fill="#16231c" stroke="white"/>
+<text x="39.5" y="32" text-anchor="middle" fill="white" font-family="Helvetica Neue, PingFang HK, sans-serif" font-size="14" font-weight="bold">放大</text>
+</svg>
