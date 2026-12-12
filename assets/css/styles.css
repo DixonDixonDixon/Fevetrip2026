@@ -270,6 +270,15 @@ section {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
 
+#intro > h2,
+#intro > .journey-overview {
+  grid-column: 1 / -1;
+}
+
+.map-viewport picture {
+  display: block;
+}
+
 #intro > .map-frame,
 .region-guide,
 .chapter .map-frame {
@@ -418,7 +427,6 @@ section {
 
 .region-guide p:last-child {
   margin-bottom: 0;
-  color: var(--accent);
 }
 
 .chapter {
