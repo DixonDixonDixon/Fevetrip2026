@@ -244,8 +244,20 @@
   languageSwitch.hidden = false;
 
   languageSwitch.addEventListener('change', event => {
+    const link = document.querySelector('.chapter-menu [aria-current="location"]');
+    const section = link && document.getElementById(link.hash.slice(1));
+    let anchor = section;
+    if (section && section.getBoundingClientRect().top < 0) {
+      const barBottom = languageSwitch.closest('.site-bar').getBoundingClientRect().bottom;
+      anchor = [...section.querySelectorAll('h2, p, figure, .chapter-video')]
+        .find(element => element.getBoundingClientRect().bottom > barBottom) ?? section;
+    }
+    const anchorTop = anchor?.getBoundingClientRect().top;
     const language = event.target.value;
     setLanguage(language);
+    if (anchor) {
+      window.scrollBy({top: anchor.getBoundingClientRect().top - anchorTop, behavior: 'instant'});
+    }
     try {
       localStorage.setItem(preferenceKey, language);
     } catch {

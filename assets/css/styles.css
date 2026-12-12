@@ -200,11 +200,25 @@ footer {
 
 .chapter-menu summary {
   width: fit-content;
+  max-width: calc(min(calc(100% - 2 * var(--gutter)), var(--content)) - 8rem);
   min-height: 52px;
   margin-inline-start: max(var(--gutter), calc((100% - var(--content)) / 2));
   padding-block: .65rem;
   font-size: .9rem;
   font-weight: 700;
+}
+
+.current-stop-name {
+  overflow-wrap: anywhere;
+}
+
+.current-stop-position {
+  display: inline-block;
+  margin-inline-start: .35rem;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .chapter-menu nav {
@@ -222,6 +236,12 @@ footer {
   min-height: 44px;
   padding-inline: .55rem;
   font-size: .9rem;
+}
+
+.chapter-menu nav a[aria-current="location"] {
+  border-radius: .2rem;
+  background: var(--light-green);
+  font-weight: 700;
 }
 
 section {

@@ -1,17 +1,73 @@
 const menu = document.querySelector('.chapter-menu');
-menu.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
-  menu.open = false;
-  const section = document.getElementById(link.hash.slice(1));
-  section.tabIndex = -1;
-  section.focus({preventScroll: true});
+const menuSummary = menu.querySelector('summary');
+const menuLabel = menuSummary.querySelector('.chapter-menu-label');
+const currentStop = menuSummary.querySelector('.current-stop');
+const stopName = currentStop.querySelector('.current-stop-name');
+const stopPosition = currentStop.querySelector('.current-stop-position');
+const menuEntries = [...menu.querySelectorAll('nav a')].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
 }));
+const stops = menuEntries.filter(({section}) => section.classList.contains('chapter'));
+let currentEntry;
+let currentLanguage;
+
+for (const {link, section} of menuEntries) {
+  link.addEventListener('click', () => {
+    menu.open = false;
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+  });
+}
 menu.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.open) {
     menu.open = false;
-    menu.querySelector('summary').focus();
+    menuSummary.focus();
   }
 });
 
+function updateCurrentStop() {
+  const root = document.documentElement;
+  const language = root.lang;
+  const readingLine = menuSummary.offsetHeight + 32;
+  const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  const nextEntry = atEnd
+    ? menuEntries.at(-1)
+    : menuEntries.findLast(({section}) => section.getBoundingClientRect().top <= readingLine);
+  if (nextEntry === currentEntry && language === currentLanguage) return;
+
+  if (nextEntry !== currentEntry) {
+    currentEntry?.link.removeAttribute('aria-current');
+    nextEntry?.link.setAttribute('aria-current', 'location');
+    currentEntry = nextEntry;
+  }
+  currentLanguage = language;
+
+  const index = stops.indexOf(currentEntry);
+  currentStop.hidden = index === -1;
+  menuLabel.hidden = index !== -1;
+  if (index === -1) {
+    menuSummary.removeAttribute('aria-label');
+    return;
+  }
+
+  const english = language === 'en';
+  const name = currentEntry.section.querySelector('h2').firstChild.textContent.trim();
+  const position = english
+    ? 'Stop ' + (index + 1) + ' of ' + stops.length
+    : '第 ' + (index + 1) + '／' + stops.length + ' 站';
+  stopName.textContent = name;
+  stopPosition.textContent = '· ' + position;
+  menuSummary.setAttribute('aria-label', menuLabel.textContent + ', ' + name + ', ' + position);
+}
+
+window.addEventListener('scroll', updateCurrentStop, {passive: true});
+window.addEventListener('resize', updateCurrentStop);
+window.addEventListener('pageshow', updateCurrentStop);
+new MutationObserver(updateCurrentStop).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['lang'],
+});
 
 document.querySelectorAll('.map-frame').forEach(frame => {
   const viewport = frame.querySelector('.map-viewport');
