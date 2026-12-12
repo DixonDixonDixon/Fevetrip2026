@@ -551,10 +551,16 @@ section {
   }
 }
 
-.chapter-video {
+.chapter-videos {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.chapter-video {
+  display: grid;
+  align-content: space-between;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   padding: clamp(1rem, 3vw, 2rem);
@@ -728,28 +734,45 @@ body.photo-expanded {
 
   #intro,
   .chapter,
-  .chapter-video {
+  .chapter-videos {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .route ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .1rem .8rem;
+    grid-template-columns: minmax(0, 1fr);
     margin: .6rem 0 0;
   }
 
   .route li {
     border-top: 0;
-    border-left: 2px solid var(--line);
   }
 
   .route li::before {
-    top: 17px;
-    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .route li::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 4px;
+    width: 2px;
+    background: var(--line);
+    pointer-events: none;
+  }
+
+  .route li:first-child::after {
+    top: 50%;
+  }
+
+  .route li:last-child::after {
+    bottom: 50%;
   }
 
   .route a {
-    padding-inline-start: .75rem;
+    padding-inline-start: 1.25rem;
   }
 
   .chapter-photos {
