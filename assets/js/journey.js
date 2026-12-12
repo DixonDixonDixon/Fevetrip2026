@@ -137,13 +137,6 @@ document.querySelectorAll('.map-frame').forEach(frame => {
   controls.hidden = false;
   render();
 });
-document.querySelectorAll('.live-map').forEach(details => {
-  details.addEventListener('toggle', () => {
-    const map = details.querySelector('iframe');
-    if (details.open && !map.hasAttribute('src')) map.src = map.dataset.mapSrc;
-  });
-});
-
 function addScrollAnimations() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
