@@ -142,21 +142,27 @@ a:hover {
 
 .language-switch:not([hidden]) {
   position: absolute;
-  inset-block-start: .125rem;
+  inset-block-start: .25rem;
   inset-inline-end: max(var(--gutter), calc((100% - var(--content)) / 2));
   display: inline-flex;
   align-items: center;
-  padding: .125rem;
-  border: 1px solid var(--line);
-  border-radius: .3rem;
-  background: var(--paper);
-  color: var(--green);
-  font: 650 .83rem/1.4 system-ui, sans-serif;
+  color: var(--muted);
+  font: 500 .85rem/1.4 system-ui, sans-serif;
 }
 
 .language-switch label {
   position: relative;
   cursor: pointer;
+}
+
+.language-switch label + label::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: .8rem;
+  border-left: 1px solid var(--line);
+  transform: translateY(-50%);
+  content: "";
 }
 
 .language-switch input {
@@ -171,13 +177,16 @@ a:hover {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: .38rem .6rem;
-  border-radius: .18rem;
+  justify-content: center;
+  min-width: 44px;
+  padding-inline: .55rem;
 }
 
 .language-switch input:checked + span {
-  background: var(--green);
-  color: var(--surface);
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-thickness: 2px;
 }
 
 .language-switch input:focus-visible + span {
@@ -426,6 +435,14 @@ section {
   letter-spacing: .045em;
 }
 
+.chapter-copy .place-intro {
+  margin: 1rem 0 1.4rem;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
 .place-name {
   display: block;
   margin-top: .35em;
@@ -439,6 +456,14 @@ section {
 
 .chapter .live-map {
   margin: 0;
+}
+
+.chapter .live-map summary {
+  padding: .75rem 1rem;
+  background: var(--light-green);
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: none;
 }
 
 .chapter-photos {
@@ -508,11 +533,22 @@ section {
 .photo-open {
   display: block;
   width: 100%;
+  overflow: hidden;
   border: 0;
   border-radius: .2rem;
   background: none;
   padding: 0;
   cursor: zoom-in;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photo-open img {
+    transition: transform 280ms ease-out;
+  }
+
+  .photo-open:hover img {
+    transform: scale(1.035);
+  }
 }
 
 .chapter-video {
@@ -587,45 +623,87 @@ footer a {
 }
 
 dialog.photo-viewer {
-  max-width: 96vw;
+  width: min(70rem, 94vw);
+  max-width: 100%;
   max-height: 96dvh;
-  width: max-content;
+  padding: 0;
   border: 0;
-  border-radius: .35rem;
-  background: var(--surface);
-  padding: 1rem;
-  color: var(--ink);
+  background: transparent;
+  color: #faf7f0;
 }
 
-dialog::backdrop {
-  background: rgba(10, 20, 16, .88);
+.photo-viewer::backdrop {
+  background: rgba(15, 21, 18, .97);
 }
 
-.photo-viewer img {
+.photo-stage {
+  display: grid;
+  place-items: center;
+  height: min(70dvh, 48rem);
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo-stage img {
   display: block;
-  max-width: min(88vw, 100%);
-  max-height: 75dvh;
   width: auto;
   height: auto;
-  margin: auto;
+  max-width: 100%;
+  max-height: min(70dvh, 48rem);
 }
 
-.photo-viewer p {
-  margin: .8rem auto;
-  max-width: 65ch;
-  font-size: 1rem;
+.viewer-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  flex-wrap: wrap;
+  padding: .5rem .25rem;
+}
+
+.viewer-footer p {
+  flex: 1 1 16rem;
+  max-width: 60ch;
+  margin: .5rem 0;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.viewer-toolbar {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.photo-count {
+  color: #d6d9d1;
+  font: .82rem system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-viewer button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 1.75rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.photo-viewer button:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.photo-viewer button:focus-visible {
+  outline-offset: -3px;
 }
 
 .photo-close {
-  display: block;
-  min-height: 44px;
-  margin: 0 0 .8rem auto;
-  padding: .45rem .75rem;
-  border: 1px solid var(--green);
-  border-radius: .2rem;
-  background: var(--surface);
-  color: var(--green);
-  cursor: pointer;
+  margin-inline-start: auto;
 }
 
 body.photo-expanded {
