@@ -444,8 +444,13 @@ section {
 }
 
 .chapter-copy .place-intro {
-  margin: 1rem 0 1.4rem;
-  color: var(--green);
+  width: fit-content;
+  max-width: min(100%, 62ch);
+  margin: 1rem 0 1.65rem;
+  padding: .55em 1.1em;
+  border: 1px solid var(--line);
+  border-radius: 1.4em;
+  color: #40656a;
   font-family: var(--serif);
   font-size: 1.15rem;
   line-height: 1.65;
