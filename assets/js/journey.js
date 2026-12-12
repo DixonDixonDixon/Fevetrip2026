@@ -143,3 +143,59 @@ document.querySelectorAll('.live-map').forEach(details => {
     if (details.open && !map.hasAttribute('src')) map.src = map.dataset.mapSrc;
   });
 });
+
+function addScrollAnimations() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+  const targets = document.querySelectorAll('.chapter-copy > small, .chapter-photos figure');
+  const pending = new Set([...targets].filter(element => element.getBoundingClientRect().top >= window.innerHeight));
+  const running = new Set();
+  const fade = [{opacity: 0}, {opacity: 1}];
+  const rise = [
+    {opacity: 0, transform: 'translateY(10px)'},
+    {opacity: 1, transform: 'translateY(0)'},
+  ];
+
+  const observer = new IntersectionObserver(entries => {
+    if (reducedMotion.matches) return;
+
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || !pending.has(target)) continue;
+
+      const isDate = target.matches('small');
+      const top = target.getBoundingClientRect().top;
+      // Match visual rows because photos regroup into different rows on phones.
+      const group = isDate ? [target] : [...target.closest('.chapter-photos').querySelectorAll('figure')]
+        .filter(photo => pending.has(photo) && Math.abs(photo.getBoundingClientRect().top - top) < 1);
+
+      for (const element of group) {
+        pending.delete(element);
+        observer.unobserve(element);
+      }
+      if (group.some(element => element.matches(':focus-within'))) continue;
+
+      const elements = isDate ? [target, target.nextElementSibling] : group;
+      for (const element of elements) {
+        const animation = element.animate(isDate ? rise : fade, {
+          duration: isDate ? 250 : 300,
+          easing: 'ease-out',
+        });
+        running.add(animation);
+        animation.addEventListener('finish', () => running.delete(animation), {once: true});
+      }
+    }
+  }, {rootMargin: '0px 0px 12px 0px'});
+
+  for (const element of pending) {
+    observer.observe(element);
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    observer.disconnect();
+    for (const animation of running) animation.cancel();
+    running.clear();
+  });
+}
+
+window.addEventListener('pageshow', addScrollAnimations, {once: true});

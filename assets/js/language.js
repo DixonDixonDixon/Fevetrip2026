@@ -1,5 +1,12 @@
 (() => {
   const english = {
+    "聖地牙哥是加利西亞的朝聖城市。從市中心往蒙特加亞斯山丘走，山上的加利西亞文化城可以遠眺群山。": "Santiago is a Galician pilgrimage city. Up on Monte Gaiás, the City of Culture looks out towards the distant hills.",
+    "費羅爾是一座靠造船起家的港口城市。海軍博物館收藏了不少船模，沿着海濱長廊走，還可以看看今日的遊艇碼頭。": "Shipbuilding has shaped the port of Ferrol. The Naval Museum tells that story through its model ships, while the waterfront promenade leads to the marina.",
+    "比韋羅是加利西亞北岸的小鎮，從鎮中心可以散步到沙灘。海鮮也是這裡的一大樂趣，帶子、八爪魚和魷魚都值得一試。": "Viveiro is a small town on Galicia’s northern coast, with a beach within walking distance of the centre. Scallops, octopus and squid are good reasons to stay for a meal.",
+    "里瓦德奧位於加利西亞與阿斯圖里亞斯的交界。河口上的大橋是這裡的地標，沿岸步道則通往昔日裝運礦石的地方和燈塔。": "Ribadeo sits on the border between Galicia and Asturias. A bridge spans the estuary, and the coastal walk leads past an old ore-loading site towards the lighthouse.",
+    "盧阿爾卡是阿斯圖里亞斯的海港小鎮，從山坡上的車站一路下行便到港邊。鎮上還有一間專門介紹巨型魷魚的博物館。": "In Luarca, the walk from the hillside station takes you downhill to a small Asturian harbour. The town also has a museum devoted to giant squid.",
+    "庫迪列羅的小漁港被山坡環抱，彩色房子沿坡層層排開。從碼頭抬頭望，整個小鎮像一座面向海港的露天劇場。": "In Cudillero, rows of colourful houses climb the hillside around a small fishing harbour. Seen from the quay, the town looks like an open-air theatre facing the water.",
+    "阿維萊斯是一座河口城市。市中心的廣場適合坐下來喝杯蘋果酒，走到水邊，又是另一番景象：尼邁耶中心的白色圓塔就立在河畔。": "Avilés is a city on an estuary, with squares where you can sit over a glass of Asturian cider. Down by the water, the white tower of the Niemeyer Centre rises beside the river.",
     "坐小火車慢遊西班牙北岸": "Across Northern Spain by Slow Train",
     "加利西亞與阿斯圖里亞斯": "Galicia and Asturias",
     "2026 年 10 月 30 日至 11 月 8 日": "30 October to 8 November 2026",
@@ -171,6 +178,9 @@
     "聖地牙哥的照片": "Photos from Santiago de Compostela",
     "費羅爾的照片": "Photos from Ferrol",
     "放大照片": "Enlarged photo",
+    "關閉照片": "Close photo",
+    "上一張照片": "Previous photo",
+    "下一張照片": "Next photo",
     "聖地牙哥午餐的海鮮飯影片": "Video of our seafood rice in Santiago",
     "Google 地圖：Northern Spain": "Google Maps — Northern Spain",
     "Google 地圖：Santiago de Compostela": "Google Maps — Santiago de Compostela",
