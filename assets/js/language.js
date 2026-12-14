@@ -47,6 +47,8 @@
     "在 YouTube 觀看": "Watch on YouTube",
     "10 月 31 日至 11 月 2 日 · 加利西亞": "31 October–2 November · Galicia",
     "費羅爾": "Ferrol",
+    "費羅爾的早晨": "A morning in Ferrol",
+    "那天早上醒來，望出去覺得費羅爾真美，就拍下眼前的景色，順便講了一點這座城市的背景。": "Ferrol looked so beautiful when I woke up that morning. I filmed the view and talked a little about the city.",
     "星期六下午到費羅爾。這座城市給我的感覺很地道，大家過着自己的生活，也有很長的商船和軍艦建造歷史。酒店在比較清靜的一帶，房間有種樸實的味道，我很喜歡。晚上去了吃海鮮，點了蟶子、芝士烤豬肉和帕德龍小青椒。你哋有機會都可以試吓這種小青椒。那一餐樣樣都好食。": "We arrived in Ferrol on Saturday afternoon. The city had a local feel, with people going about their day and a long history of building merchant ships and warships. Our hotel was in a quiet area. There was something simple and homely about the room that I really liked. We went out for seafood that evening and ordered razor clams, roast pork topped with cheese and Padrón peppers. Try those little peppers if you get the chance. Everything at that meal was delicious.",
     "星期日我們先去了自然歷史博物館和海軍博物館，才到遊艇碼頭。海軍博物館在費羅爾海軍基地內的舊聖坎皮奧軍營，透過船隻模型、舊海圖和導航儀器，介紹費羅爾與西班牙海軍的關係。其中有些展品是從軍艦": "On Sunday we visited the Natural History Museum and the Naval Museum before heading to the marina. The Naval Museum is in the former San Campio barracks inside the Ferrol naval base. Its models, old charts and navigational instruments tell the story of Ferrol’s ties to the Spanish Navy. Some of the exhibits were recovered from the wreck of the warship",
     "的沉船打撈上來的。那艘船在費羅爾建造，卻在我們下一站比韋羅附近沉沒。": ", which was built in Ferrol but sank near Viveiro, our next stop.",
