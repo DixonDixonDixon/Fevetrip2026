@@ -582,8 +582,8 @@ section {
   gap: clamp(1rem, 3vw, 2rem);
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: .45rem;
-  background: var(--green);
-  color: var(--surface);
+  background: var(--light-green);
+  color: var(--ink);
 }
 
 .video-copy h3 {
@@ -595,7 +595,7 @@ section {
   align-items: center;
   gap: .5rem;
   min-height: 44px;
-  color: #ecdbc1;
+  color: var(--green);
   font-size: .9rem;
 }
 
